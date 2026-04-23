@@ -48,6 +48,12 @@ CREATE TABLE IF NOT EXISTS parking_entries (
 
 ## Database Configuration
 
+**Security Note:** Database credentials are currently hardcoded. For production use:
+
+1. Copy `config.properties.example` to `config.properties`
+2. Update with your actual database credentials
+3. The `config.properties` file is automatically ignored by Git
+
 Update `DBConnection.java` with your MySQL credentials:
 - Default: `root` / `2514`
 - Database: `parking_db`
@@ -64,11 +70,11 @@ parking-management-system-java/
 └── README.md
 ```
 
-## Technologies Used
+## Security
 
-- Java Swing (GUI)
-- MySQL (Database)
-- JDBC (Database connectivity)
+- `.gitignore` excludes sensitive files like `config.properties`
+- Database credentials should be moved to external config files
+- Never commit passwords or API keys to version control
 
 ## License
 
